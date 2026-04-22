@@ -1,0 +1,465 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff8f5;color:#1a0a08;overflow-x:hidden;}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.reveal-scale{opacity:0;transform:scale(0.92);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal-scale.visible{opacity:1;transform:scale(1);}
+.d1{transition-delay:0.1s;}
+.d2{transition-delay:0.2s;}
+.d3{transition-delay:0.3s;}
+.d4{transition-delay:0.4s;}
+.d5{transition-delay:0.5s;}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 52px;background:#fff8f5;border-bottom:1px solid rgba(185,58,74,0.1);position:sticky;top:0;z-index:100;}
+.logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;color:#1a0a08;}
+.logo span{color:#bf3a4a;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{color:#8a5550;text-decoration:none;font-size:13px;}
+.nav-cta{background:#bf3a4a;color:#fff;border:none;padding:10px 22px;border-radius:100px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:580px;align-items:center;padding:60px 52px;gap:40px;background:#fff8f5;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(191,58,74,0.06) 0%,transparent 70%);right:-150px;top:-150px;pointer-events:none;}
+.hero-left{display:flex;flex-direction:column;gap:22px;}
+.tag{display:inline-flex;align-items:center;gap:7px;background:#fdeaec;border:1px solid rgba(191,58,74,0.22);border-radius:100px;padding:5px 14px;width:fit-content;}
+.tag-dot{width:6px;height:6px;background:#bf3a4a;border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.tag span{font-size:11px;color:#bf3a4a;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;}
+h1{font-family:'Cormorant Garamond',serif;font-size:50px;line-height:1.08;color:#1a0a08;font-weight:600;}
+h1 em{font-style:italic;color:#bf3a4a;}
+.sub{font-size:15px;color:#8a5550;line-height:1.78;font-weight:300;max-width:400px;}
+.actions{display:flex;gap:14px;align-items:center;margin-top:4px;}
+.btn-primary{background:#bf3a4a;color:#fff;border:none;padding:15px 32px;border-radius:100px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 6px 24px rgba(191,58,74,0.28);}
+.btn-outline{background:transparent;border:1.5px solid rgba(191,58,74,0.3);color:#bf3a4a;padding:14px 24px;border-radius:100px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;cursor:pointer;}
+.proof{display:flex;align-items:center;gap:12px;}
+.proof-stars{color:#bf3a4a;font-size:13px;letter-spacing:2px;}
+.proof-text{font-size:12px;color:#a07070;line-height:1.5;}
+.proof-text strong{color:#5a3030;font-weight:500;}
+
+/* PHONE */
+.hero-right{display:flex;justify-content:center;align-items:center;}
+.phone-wrap{position:relative;}
+.phone-glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(191,58,74,0.16) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:gpulse 3s infinite;}
+@keyframes gpulse{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.12);}}
+.phone{width:215px;height:420px;background:#0d0608;border-radius:36px;border:2px solid rgba(255,255,255,0.12);position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,0.32);}
+.phone-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:70px;height:5px;background:rgba(0,0,0,0.7);border-radius:10px;z-index:10;}
+.phone-screen{width:100%;height:100%;overflow:hidden;}
+.slides{display:flex;width:300%;height:100%;animation:ss 9s infinite;}
+@keyframes ss{0%,28%{transform:translateX(0);}33%,61%{transform:translateX(-33.33%);}66%,94%{transform:translateX(-66.66%);}100%{transform:translateX(0);}}
+.slide{width:33.33%;height:100%;flex-shrink:0;position:relative;overflow:hidden;}
+.s1{background:linear-gradient(160deg,#1a0810 0%,#0d0508 100%);}
+.s1-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(191,58,74,0.3) 0%,transparent 70%);}
+.hf{position:absolute;font-size:11px;color:rgba(191,58,74,0.35);animation:hfl 5s infinite linear;}
+.hf:nth-child(1){left:12%;animation-delay:0s;animation-duration:6s;}
+.hf:nth-child(2){left:38%;animation-delay:1.5s;animation-duration:4.5s;}
+.hf:nth-child(3){left:68%;animation-delay:3s;animation-duration:7s;}
+@keyframes hfl{0%{bottom:-10px;opacity:0;}20%{opacity:1;}80%{opacity:0.4;}100%{bottom:105%;opacity:0;}}
+.s1c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:48px;}
+.savatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#bf3a4a,#80305a);border:2px solid rgba(191,58,74,0.5);display:flex;align-items:center;justify-content:center;}
+.snames{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#f5e0d8;margin-top:4px;}
+.sdate{font-size:8px;color:rgba(245,224,216,0.4);letter-spacing:0.1em;text-transform:uppercase;}
+.sdiv{width:30px;height:1px;background:rgba(191,58,74,0.4);margin:5px 0;}
+.sclabel{font-size:7px;color:rgba(245,224,216,0.35);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;}
+.scounter{display:flex;gap:8px;}
+.cb{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.cn{font-family:'Cormorant Garamond',serif;font-size:16px;color:#f5e0d8;line-height:1;font-weight:600;}
+.cu{font-size:6px;color:rgba(245,224,216,0.35);text-transform:uppercase;letter-spacing:0.06em;}
+.smusic{position:absolute;bottom:18px;left:10px;right:10px;background:rgba(191,58,74,0.1);border:1px solid rgba(191,58,74,0.22);border-radius:12px;padding:7px 9px;display:flex;align-items:center;gap:7px;}
+.mplay-btn{width:18px;height:18px;border-radius:50%;background:rgba(191,58,74,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mplay{width:0;height:0;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;border-left:6px solid #f5e0d8;margin-left:1px;}
+.minfo{flex:1;}.mt{font-size:7px;color:rgba(245,224,216,0.8);font-weight:500;}.ma{font-size:6px;color:rgba(245,224,216,0.35);}
+.mbars{display:flex;gap:2px;align-items:flex-end;height:9px;}
+.mb{width:2px;background:#bf3a4a;border-radius:1px;animation:mbd 1s infinite ease-in-out;}
+.mb:nth-child(1){height:50%;animation-delay:0s;}.mb:nth-child(2){height:100%;animation-delay:0.2s;}.mb:nth-child(3){height:35%;animation-delay:0.4s;}.mb:nth-child(4){height:70%;animation-delay:0.1s;}
+@keyframes mbd{0%,100%{transform:scaleY(1);}50%{transform:scaleY(0.3);}}
+
+.s2{background:#0d0810;}
+.s2h{padding:38px 12px 6px;text-align:center;}
+.s2t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:#f5e0d8;}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px 10px;width:100%;}
+.pc{border-radius:7px;overflow:hidden;aspect-ratio:1;}
+.pc:nth-child(1){background:linear-gradient(135deg,#c8907a,#a06878);}
+.pc:nth-child(2){background:linear-gradient(135deg,#7090b0,#506090);}
+.pc:nth-child(3){background:linear-gradient(135deg,#a08070,#706050);}
+.pc:nth-child(4){background:linear-gradient(135deg,#c07090,#903060);}
+
+.s3{background:linear-gradient(160deg,#0d0a18,#080510);}
+.s3c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:42px 14px 16px;}
+.s3q{font-size:26px;color:rgba(191,58,74,0.25);font-family:'Cormorant Garamond',serif;line-height:1;align-self:flex-start;}
+.s3t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;color:rgba(245,224,216,0.65);line-height:1.8;text-align:center;}
+.s3s{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:#bf3a4a;margin-top:6px;}
+.s3h{font-size:20px;color:rgba(191,58,74,0.45);animation:hb 1.5s infinite;}
+@keyframes hb{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+.pdots{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:20;}
+.pd{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.2);}
+.pd.a{background:rgba(191,58,74,0.8);width:10px;border-radius:3px;}
+
+/* STATS */
+.stats{display:flex;justify-content:center;gap:0;background:#fff8f5;border-top:1px solid rgba(185,58,74,0.08);}
+.stat{flex:1;text-align:center;padding:28px 20px;border-right:1px solid rgba(185,58,74,0.08);}
+.stat:last-child{border-right:none;}
+.snum{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#bf3a4a;line-height:1;}
+.slabel{font-size:11px;color:#a07070;margin-top:4px;letter-spacing:0.03em;}
+
+/* CAROUSEL */
+.carousel-sec{background:#140608;padding:36px 0 40px;}
+.clabel{text-align:center;font-size:10px;color:rgba(255,255,255,0.28);letter-spacing:0.14em;text-transform:uppercase;padding-bottom:18px;}
+.cwrap{overflow:hidden;position:relative;}
+.cwrap::before,.cwrap::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:5;}
+.cwrap::before{left:0;background:linear-gradient(to right,#140608,transparent);}
+.cwrap::after{right:0;background:linear-gradient(to left,#140608,transparent);}
+.ctrack{display:flex;gap:14px;animation:cscroll 32s linear infinite;width:max-content;}
+@keyframes cscroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.cc{width:180px;height:118px;border-radius:14px;flex-shrink:0;border:1px solid rgba(255,255,255,0.06);overflow:hidden;position:relative;}
+.cci{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:11px;}
+.cco{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,3,5,0.8) 0%,transparent 55%);}
+.ccn{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:#fff;position:relative;z-index:2;line-height:1.2;}
+.ccd{font-size:9px;color:rgba(255,255,255,0.4);position:relative;z-index:2;margin-top:1px;}
+
+/* FEATURES - simplified 3 cols */
+.features{padding:72px 52px;background:#fff8f5;}
+.ey{font-size:11px;color:#bf3a4a;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;margin-bottom:10px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:#1a0a08;line-height:1.15;margin-bottom:44px;}
+.sec-title em{font-style:italic;color:#bf3a4a;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.fc{background:#fff;border:1px solid rgba(185,58,74,0.1);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:11px;transition:transform 0.25s,box-shadow 0.25s;}
+.fc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(191,58,74,0.1);}
+.fi{width:38px;height:38px;background:#fdeaec;border-radius:11px;display:flex;align-items:center;justify-content:center;}
+.ft{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:#1a0a08;}
+.fd{font-size:13px;color:#8a5550;line-height:1.65;font-weight:300;}
+
+/* HOW IT WORKS - steps side by side */
+.how{padding:72px 52px;background:#fdf4f0;}
+.how-steps{display:flex;flex-direction:column;gap:0;}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;padding:52px 0;border-bottom:1px solid rgba(185,58,74,0.08);}
+.hs:last-child{border-bottom:none;}
+.hs.rev .hi{order:2;}.hs.rev .ht{order:1;}
+.hi{border-radius:18px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
+.hii{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.hic{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;}
+.hit{font-size:10px;color:rgba(255,255,255,0.6);letter-spacing:0.07em;text-transform:uppercase;font-weight:500;text-align:center;}
+.ht{display:flex;flex-direction:column;gap:13px;}
+.sbn{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:58px;color:rgba(191,58,74,0.1);line-height:1;font-weight:600;}
+.stit{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;color:#1a0a08;line-height:1.2;margin-top:-13px;}
+.sdesc{font-size:14px;color:#8a5550;line-height:1.75;font-weight:300;}
+.pills{display:flex;gap:7px;flex-wrap:wrap;}
+.pill{background:#fdeaec;border:1px solid rgba(191,58,74,0.15);color:#bf3a4a;font-size:11px;font-weight:500;padding:4px 11px;border-radius:100px;}
+
+/* FLOW PREVIEW - showing the steps */
+.flow{padding:72px 52px;background:#fff8f5;}
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;}
+.flow-card{background:#fff;border:1px solid rgba(185,58,74,0.1);border-radius:16px;padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;transition:transform 0.25s;}
+.flow-card:hover{transform:translateY(-3px);}
+.flow-num{width:32px;height:32px;border-radius:50%;background:#fdeaec;color:#bf3a4a;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;display:flex;align-items:center;justify-content:center;font-weight:600;}
+.flow-icon{font-size:22px;}
+.flow-title{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:#1a0a08;line-height:1.2;}
+.flow-desc{font-size:12px;color:#a07070;line-height:1.5;font-weight:300;}
+.flow-arrow{position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:rgba(191,58,74,0.3);font-size:16px;z-index:2;}
+.flow-card:last-child .flow-arrow{display:none;}
+
+/* AI BADGE */
+.ai-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#fdeaec,#f5d0d8);border:1px solid rgba(191,58,74,0.2);border-radius:100px;padding:4px 12px;font-size:10px;color:#bf3a4a;font-weight:500;letter-spacing:0.04em;margin-top:4px;}
+
+/* TESTIMONIALS */
+.testi{padding:72px 52px;background:#fdf4f0;}
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:44px;}
+.tc{background:#fff;border:1px solid rgba(185,58,74,0.1);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform 0.25s,box-shadow 0.25s;}
+.tc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(191,58,74,0.08);}
+.tq{font-size:28px;color:rgba(191,58,74,0.2);font-family:'Cormorant Garamond',serif;line-height:1;}
+.tt{font-size:14px;color:#5a3030;line-height:1.7;font-style:italic;font-weight:300;}
+.ta{display:flex;align-items:center;gap:10px;margin-top:4px;}
+.tav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;flex-shrink:0;}
+.taname{font-size:13px;font-weight:500;color:#1a0a08;}
+.tainfo{font-size:11px;color:#a07070;}
+.tstars{color:#bf3a4a;font-size:11px;letter-spacing:1px;margin-top:2px;}
+
+/* PLANS */
+.plans{padding:72px 52px;background:#fff8f5;}
+.plans-inner{max-width:600px;margin:0 auto;}
+.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px;}
+.pcard{border-radius:20px;padding:28px;border:1.5px solid rgba(185,58,74,0.14);background:#fff;display:flex;flex-direction:column;gap:15px;transition:transform 0.25s;}
+.pcard:hover{transform:translateY(-4px);}
+.pcard.feat{border-color:#bf3a4a;background:#fdf0f2;position:relative;}
+.pbadge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#bf3a4a;color:#fff;font-size:10px;font-weight:600;padding:3px 14px;border-radius:100px;white-space:nowrap;letter-spacing:0.04em;}
+.pname{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#1a0a08;}
+.pdesc2{font-size:12px;color:#a07070;font-weight:300;}
+.pprice{display:flex;align-items:baseline;gap:3px;}
+.pcur{font-size:13px;color:#bf3a4a;font-weight:500;margin-top:4px;}
+.pval{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:600;color:#1a0a08;line-height:1;}
+.pper{font-size:11px;color:#a07070;}
+.pitems{display:flex;flex-direction:column;gap:7px;}
+.pitem{font-size:12px;color:#8a5550;display:flex;align-items:center;gap:7px;}
+.pitem::before{content:'';width:5px;height:5px;border-radius:50%;background:#bf3a4a;flex-shrink:0;}
+.pbtn{background:#bf3a4a;color:#fff;border:none;padding:13px;border-radius:100px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;text-align:center;}
+.pbtn.out{background:transparent;border:1.5px solid rgba(191,58,74,0.3);color:#bf3a4a;}
+.pay-note{text-align:center;font-size:12px;color:#a07070;margin-top:16px;line-height:1.6;}
+
+/* CTA */
+.cta{background:#1a0608;padding:80px 52px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;}
+.ctat{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:42px;color:#f5e0d8;font-weight:600;line-height:1.15;}
+.ctas{font-size:15px;color:rgba(245,224,216,0.5);font-weight:300;max-width:400px;line-height:1.7;}
+.ctab{background:#bf3a4a;color:#fff;border:none;padding:16px 40px;border-radius:100px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 8px 32px rgba(191,58,74,0.35);}
+
+/* FOOTER */
+.footer{background:#110408;padding:24px 52px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.04);}
+.flogo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:rgba(245,224,216,0.5);}
+.flogo span{color:#bf3a4a;}
+.flinks{display:flex;gap:20px;}
+.flinks a{font-size:11px;color:rgba(245,224,216,0.25);text-decoration:none;}
+.fcopy{font-size:11px;color:rgba(245,224,216,0.2);}
+</style>
+
+<div>
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">Páginas <span>do Amor</span></div>
+  <div class="nav-links">
+    <a href="#">Como funciona</a>
+    <a href="#">Exemplos</a>
+    <a href="#">Preços</a>
+    <button class="nav-cta">Criar agora</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left reveal">
+    <div class="tag"><div class="tag-dot"></div><span>Pronto em 5 minutos</span></div>
+    <h1>Uma página feita<br>com <em>todo seu amor</em></h1>
+    <p class="sub">Suas fotos, sua música e sua declaração em uma página exclusiva com contador ao vivo — surpreenda quem você ama hoje.</p>
+    <div class="actions">
+      <button class="btn-primary">Criar minha página ✦</button>
+      <button class="btn-outline">Ver exemplo</button>
+    </div>
+    <div class="proof">
+      <div class="proof-stars">★★★★★</div>
+      <p class="proof-text"><strong>+12.400 casais</strong> já criaram sua página · nota 4.9</p>
+    </div>
+  </div>
+  <div class="hero-right reveal d2">
+    <div class="phone-wrap">
+      <div class="phone-glow"></div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="slides">
+            <div class="slide s1">
+              <div class="s1-glow"></div>
+              <div class="hf">♥</div><div class="hf">♥</div><div class="hf">♥</div>
+              <div class="s1c">
+                <div class="savatar"><svg width="30" height="26" viewBox="0 0 34 30" fill="none"><path d="M17 30C17 30 1 19.5 1 10.5C1 5.25 5.25 1 10.5 1C13.5 1 16.2 2.4 17 3.8C17.8 2.4 20.5 1 23.5 1C28.75 1 33 5.25 33 10.5C33 19.5 17 30 17 30Z" fill="rgba(255,255,255,0.5)"/></svg></div>
+                <div class="snames">Ana & Rafael</div>
+                <div class="sdate">juntos desde 14 · fev · 2021</div>
+                <div class="sdiv"></div>
+                <div class="sclabel">tempo juntos</div>
+                <div class="scounter">
+                  <div class="cb"><div class="cn">3</div><div class="cu">anos</div></div>
+                  <div class="cb"><div class="cn">2</div><div class="cu">meses</div></div>
+                  <div class="cb"><div class="cn">14</div><div class="cu">dias</div></div>
+                </div>
+              </div>
+              <div class="smusic">
+                <div class="mplay-btn"><div class="mplay"></div></div>
+                <div class="minfo"><div class="mt">Perfect — Ed Sheeran</div><div class="ma">Nossa música ♥</div></div>
+                <div class="mbars"><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div></div>
+              </div>
+            </div>
+            <div class="slide s2">
+              <div class="s2h"><div class="s2t">Nossas Memórias</div></div>
+              <div class="pgrid"><div class="pc"></div><div class="pc"></div><div class="pc"></div><div class="pc"></div></div>
+            </div>
+            <div class="slide s3">
+              <div class="s3c">
+                <div class="s3q">"</div>
+                <div class="s3t">Desde o primeiro dia em que te vi, soube que minha vida jamais seria a mesma. Você é meu porto seguro e minha maior aventura.</div>
+                <div class="s3s">Com amor, Rafael</div>
+                <div class="s3h">♥</div>
+              </div>
+            </div>
+          </div>
+          <div class="pdots"><div class="pd a" id="pd0"></div><div class="pd" id="pd1"></div><div class="pd" id="pd2"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal d1"><div class="snum">12.847+</div><div class="slabel">Casais</div></div>
+  <div class="stat reveal d2"><div class="snum">53k+</div><div class="slabel">Páginas criadas</div></div>
+  <div class="stat reveal d3"><div class="snum">4.9</div><div class="slabel">Avaliação</div></div>
+  <div class="stat reveal d4"><div class="snum">5 min</div><div class="slabel">Para ficar pronto</div></div>
+</div>
+
+<!-- CAROUSEL -->
+<section class="carousel-sec">
+  <p class="clabel reveal">Páginas criadas por casais reais</p>
+  <div class="cwrap">
+    <div class="ctrack">
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#c8907a,#a06878);"><div class="cco"></div><div class="ccn">Ana & Rafael</div><div class="ccd">juntos desde fev 2021</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#7090c0,#5060a0);"><div class="cco"></div><div class="ccn">Mariana & João</div><div class="ccd">3 anos de história</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#a08060,#806050);"><div class="cco"></div><div class="ccn">Para a minha mãe</div><div class="ccd">com todo meu amor</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#c07090,#903060);"><div class="cco"></div><div class="ccn">Camila & Pedro</div><div class="ccd">noivado · set 2024</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#608060,#406040);"><div class="cco"></div><div class="ccn">Isabela & Lucas</div><div class="ccd">1 ano juntos</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#9060a0,#603070);"><div class="cco"></div><div class="ccn">Para minha filha</div><div class="ccd">aniversário de 15 anos</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#c09040,#a06020);"><div class="cco"></div><div class="ccn">Beatriz & Thiago</div><div class="ccd">casados há 5 anos</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#708090,#405060);"><div class="cco"></div><div class="ccn">Fernanda & Vitor</div><div class="ccd">namorados desde 2022</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#c8907a,#a06878);"><div class="cco"></div><div class="ccn">Ana & Rafael</div><div class="ccd">juntos desde fev 2021</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#7090c0,#5060a0);"><div class="cco"></div><div class="ccn">Mariana & João</div><div class="ccd">3 anos de história</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#a08060,#806050);"><div class="cco"></div><div class="ccn">Para a minha mãe</div><div class="ccd">com todo meu amor</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#c07090,#903060);"><div class="cco"></div><div class="ccn">Camila & Pedro</div><div class="ccd">noivado · set 2024</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#608060,#406040);"><div class="cco"></div><div class="ccn">Isabela & Lucas</div><div class="ccd">1 ano juntos</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#9060a0,#603070);"><div class="cco"></div><div class="ccn">Para minha filha</div><div class="ccd">aniversário de 15 anos</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#c09040,#a06020);"><div class="cco"></div><div class="ccn">Beatriz & Thiago</div><div class="ccd">casados há 5 anos</div></div></div>
+      <div class="cc"><div class="cci" style="background:linear-gradient(135deg,#708090,#405060);"><div class="cco"></div><div class="ccn">Fernanda & Vitor</div><div class="ccd">namorados desde 2022</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <p class="ey reveal">O que sua página terá</p>
+  <h2 class="sec-title reveal"><em>Cada detalhe</em> é uma memória.</h2>
+  <div class="fgrid">
+    <div class="fc reveal d1"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bf3a4a" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="ft">Contador ao vivo</div><div class="fd">Anos, meses, dias e segundos contando o tempo juntos em tempo real.</div></div>
+    <div class="fc reveal d2"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bf3a4a" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><div class="ft">Álbum de fotos</div><div class="fd">Galeria interativa com as melhores memórias do casal.</div></div>
+    <div class="fc reveal d3"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bf3a4a" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><div class="ft">Música especial</div><div class="fd">A trilha sonora do relacionamento tocando direto do Spotify.</div></div>
+    <div class="fc reveal d1"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bf3a4a" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="ft">Declaração de amor</div><div class="fd">Escreva sua mensagem ou use IA para gerar uma carta emocionante.<div class="ai-badge">✦ com IA</div></div></div>
+    <div class="fc reveal d2"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bf3a4a" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="ft">Timeline do casal</div><div class="fd">A história de vocês em uma linha do tempo com fotos e datas.</div></div>
+    <div class="fc reveal d3"><div class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bf3a4a" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div><div class="ft">Link + QR Code</div><div class="fd">Link exclusivo e QR Code para surpreender por WhatsApp ou cartão.</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <p class="ey reveal">Como funciona</p>
+  <h2 class="sec-title reveal">Pronto em <em>3 passos simples.</em></h2>
+  <div class="how-steps">
+    <div class="hs">
+      <div class="hi reveal-left"><div class="hii" style="background:linear-gradient(135deg,#f4d0c8,#e0a8b8);"><div class="hic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><div class="hit">Envie fotos e música</div></div></div>
+      <div class="ht reveal-right"><div class="sbn">01</div><h3 class="stit">Envie suas fotos e escolha a música do casal</h3><p class="sdesc">Até 10 fotos das melhores memórias e a música que marca esse relacionamento — do Spotify ou YouTube.</p><div class="pills"><span class="pill">Até 10 fotos</span><span class="pill">Spotify ou YouTube</span></div></div>
+    </div>
+    <div class="hs rev">
+      <div class="ht reveal-left"><div class="sbn">02</div><h3 class="stit">Escreva sua declaração com o coração</h3><p class="sdesc">Escreva manualmente ou use nossa IA para gerar uma carta de amor personalizada e emocionante em segundos.</p><div class="pills"><span class="pill">Texto livre</span><span class="pill">✦ Geração por IA</span><span class="pill">Timeline</span></div></div>
+      <div class="hi reveal-right"><div class="hii" style="background:linear-gradient(135deg,#c8d8f0,#a0b8e0);"><div class="hic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div><div class="hit">Escreva sua mensagem</div></div></div>
+    </div>
+    <div class="hs">
+      <div class="hi reveal-left"><div class="hii" style="background:linear-gradient(135deg,#d0c8f0,#b0a0e0);"><div class="hic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div><div class="hit">Link exclusivo pronto</div></div></div>
+      <div class="ht reveal-right"><div class="sbn">03</div><h3 class="stit">Receba o link e surpreenda quem você ama</h3><p class="sdesc">Em minutos seu site fica pronto. Você recebe um link exclusivo e QR Code — válido por 1 ano inteiro.</p><div class="pills"><span class="pill">Link exclusivo</span><span class="pill">1 ano online</span><span class="pill">QR Code</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW: process steps condensed -->
+<section class="flow">
+  <p class="ey reveal" style="text-align:center;">O fluxo de criação</p>
+  <h2 class="sec-title reveal" style="text-align:center;margin-bottom:0;">Do zero à <em>surpresa perfeita.</em></h2>
+  <div class="flow-grid">
+    <div class="flow-card reveal d1"><div class="flow-num">1</div><div class="flow-icon">🎨</div><div class="flow-title">Escolha o estilo</div><div class="flow-desc">Clássica, Carta de Amor ou Carta Interativa</div><div class="flow-arrow">→</div></div>
+    <div class="flow-card reveal d2"><div class="flow-num">2</div><div class="flow-icon">🎨</div><div class="flow-title">Escolha o tema</div><div class="flow-desc">Rosa, Oceano, Floresta, Lavanda e mais</div><div class="flow-arrow">→</div></div>
+    <div class="flow-card reveal d3"><div class="flow-num">3</div><div class="flow-icon">✍️</div><div class="flow-title">Personalize tudo</div><div class="flow-desc">Fotos, música, data, mensagem e timeline</div><div class="flow-arrow">→</div></div>
+    <div class="flow-card reveal d4"><div class="flow-num">4</div><div class="flow-icon">🔗</div><div class="flow-title">Receba o link</div><div class="flow-desc">Link exclusivo + QR Code para surpreender</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <p class="ey reveal" style="text-align:center;">Depoimentos</p>
+  <h2 class="sec-title reveal" style="text-align:center;margin-bottom:0;">Reações <em>reais.</em></h2>
+  <div class="tgrid">
+    <div class="tc reveal d1">
+      <div class="tq">"</div>
+      <div class="tt">A página foi o presente mais especial que já dei. Ele chorou quando viu o contador com nossa música tocando. Nunca vou esquecer a reação dele!</div>
+      <div class="ta"><div class="tav" style="background:linear-gradient(135deg,#c8907a,#a06878);">A</div><div><div class="taname">Ana Silva</div><div class="tainfo">Para o namorado · São Paulo</div><div class="tstars">★★★★★</div></div></div>
+    </div>
+    <div class="tc reveal d2">
+      <div class="tq">"</div>
+      <div class="tt">Usei no nosso aniversário de 3 anos e foi um sucesso total. Super fácil de criar e ficou lindo demais. A função de música deixou tudo ainda mais emocionante!</div>
+      <div class="ta"><div class="tav" style="background:linear-gradient(135deg,#7090c0,#5060a0);">M</div><div><div class="taname">Marina Costa</div><div class="tainfo">Para o namorado · Rio de Janeiro</div><div class="tstars">★★★★★</div></div></div>
+    </div>
+    <div class="tc reveal d3">
+      <div class="tq">"</div>
+      <div class="tt">Fiz para o Dia das Mães e minha mãe ficou sem palavras. A timeline com as fotos dela era perfeita. Recomendo de coração para todo mundo!</div>
+      <div class="ta"><div class="tav" style="background:linear-gradient(135deg,#9060a0,#603070);">J</div><div><div class="taname">Julia Mendes</div><div class="tainfo">Para a mãe · Belo Horizonte</div><div class="tstars">★★★★★</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans">
+  <p class="ey reveal" style="text-align:center;">Planos</p>
+  <h2 class="sec-title reveal" style="text-align:center;margin-bottom:0;">Quanto vale fazer alguém <em>chorar de emoção?</em></h2>
+  <div class="plans-inner">
+    <div class="pgrid2">
+      <div class="pcard reveal d1">
+        <div class="pname">Plano Essencial</div>
+        <div class="pdesc2">Para uma ocasião especial</div>
+        <div class="pprice"><span class="pcur">R$</span><span class="pval">19</span><span class="pper">,90 único</span></div>
+        <div class="pitems">
+          <div class="pitem">1 página de amor</div>
+          <div class="pitem">Até 10 fotos</div>
+          <div class="pitem">Contador de tempo ao vivo</div>
+          <div class="pitem">Música do Spotify</div>
+          <div class="pitem">Online por 1 ano inteiro</div>
+        </div>
+        <button class="pbtn out">Criar página</button>
+      </div>
+      <div class="pcard feat reveal d2">
+        <div class="pbadge">Mais popular</div>
+        <div class="pname">Plano Eterno</div>
+        <div class="pdesc2">Para um amor sem fim</div>
+        <div class="pprice"><span class="pcur">R$</span><span class="pval">34</span><span class="pper">,90 único</span></div>
+        <div class="pitems">
+          <div class="pitem">1 página de amor</div>
+          <div class="pitem">Fotos ilimitadas</div>
+          <div class="pitem">Contador de tempo ao vivo</div>
+          <div class="pitem">Música do Spotify</div>
+          <div class="pitem">Timeline do casal</div>
+          <div class="pitem">Carta gerada por IA ✦</div>
+          <div class="pitem">Nunca expira</div>
+        </div>
+        <button class="pbtn">Criar página</button>
+      </div>
+    </div>
+    <p class="pay-note reveal">PIX instantâneo ou cartão em até 12x · Seguro via Mercado Pago</p>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta">
+  <h2 class="ctat reveal">Essa carta de amor<br>tem o seu nome.</h2>
+  <p class="ctas reveal">Imagina seu amor abrindo um link e descobrindo um site inteiro feito só pra ele. Crie agora em 5 minutos.</p>
+  <button class="ctab reveal">Criar minha página ✦</button>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="flogo">Páginas <span>do Amor</span></div>
+  <div class="flinks"><a href="#">Termos</a><a href="#">Privacidade</a><a href="#">Contato</a></div>
+  <div class="fcopy">© 2025 Páginas do Amor · Feito com ♥</div>
+</div>
+</div>
+
+<script>
+// Phone dots
+const pds=[document.getElementById('pd0'),document.getElementById('pd1'),document.getElementById('pd2')];
+let pc=0;
+setInterval(()=>{pds[pc].classList.remove('a');pc=(pc+1)%3;pds[pc].classList.add('a');},3000);
+
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>obs.observe(el));
+</script>
